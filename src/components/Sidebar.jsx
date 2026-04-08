@@ -1,7 +1,7 @@
 import { journey as defaultJourney } from '../journeyConfig'
 import './Sidebar.css'
 
-export default function Sidebar({ journey = defaultJourney, selectedStep, onStepSelect }) {
+export default function Sidebar({ journey = defaultJourney, selectedStep, onStepSelect = () => {} }) {
   let stepCounter = 1
 
   return (

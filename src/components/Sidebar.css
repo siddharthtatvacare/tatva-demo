@@ -70,7 +70,7 @@
   transition: background 0.12s;
 }
 
-.step-row:hover { background: rgba(255, 255, 255, 0.05); }
+.step-row:not(.active):hover { background: rgba(255, 255, 255, 0.05); }
 
 .step-row.active {
   background: rgba(124, 92, 232, 0.18);
