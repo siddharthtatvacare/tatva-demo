@@ -1,9 +1,14 @@
 import { journey } from '../journeyConfig'
 
 describe('journeyConfig', () => {
-  test('exports a non-empty array of phases', () => {
+  test('exports exactly 4 phases', () => {
     expect(Array.isArray(journey)).toBe(true)
-    expect(journey.length).toBeGreaterThan(0)
+    expect(journey.length).toBe(4)
+  })
+
+  test('each phase has the expected step count', () => {
+    const counts = journey.map(p => p.steps.length)
+    expect(counts).toEqual([6, 3, 4, 1])
   })
 
   test('every phase has phase name, color, and steps array', () => {
@@ -24,6 +29,11 @@ describe('journeyConfig', () => {
     })
   })
 
+  test('all step ids are unique', () => {
+    const ids = journey.flatMap(p => p.steps).map(s => s.id)
+    expect(new Set(ids).size).toBe(ids.length)
+  })
+
   test('every step has video (string) or variants (array), not both, not neither', () => {
     journey.forEach(phase => {
       phase.steps.forEach(step => {
@@ -35,16 +45,15 @@ describe('journeyConfig', () => {
     })
   })
 
-  test('every variant has id, label, and video string', () => {
-    journey.forEach(phase => {
-      phase.steps.forEach(step => {
-        if (step.variants) {
-          step.variants.forEach(v => {
-            expect(typeof v.id).toBe('string')
-            expect(typeof v.label).toBe('string')
-            expect(typeof v.video).toBe('string')
-          })
-        }
+  test('exactly one step has variants, each variant has id, label, and video', () => {
+    const variantSteps = journey.flatMap(p => p.steps).filter(s => Array.isArray(s.variants))
+    expect(variantSteps.length).toBe(1)
+    variantSteps.forEach(step => {
+      expect(step.variants.length).toBe(4)
+      step.variants.forEach(v => {
+        expect(typeof v.id).toBe('string')
+        expect(typeof v.label).toBe('string')
+        expect(typeof v.video).toBe('string')
       })
     })
   })
