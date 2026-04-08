@@ -7,7 +7,9 @@ import './App.css'
 function App() {
   const firstStep = journey[0].steps[0]
   const [selectedStep, setSelectedStep] = useState(firstStep)
-  const [selectedVariant, setSelectedVariant] = useState(null)
+  const [selectedVariant, setSelectedVariant] = useState(
+    firstStep.variants ? firstStep.variants[0].id : null
+  )
 
   function handleStepSelect(step) {
     setSelectedStep(step)
