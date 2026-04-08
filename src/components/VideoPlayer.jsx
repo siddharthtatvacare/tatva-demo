@@ -36,6 +36,7 @@ export default function VideoPlayer({ step, selectedVariant, onVariantSelect }) 
           src={videoSrc}
           controls
           autoPlay
+          muted
         />
       </div>
     </div>
