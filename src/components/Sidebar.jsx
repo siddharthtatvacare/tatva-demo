@@ -6,12 +6,6 @@ export default function Sidebar({ journey = defaultJourney, selectedStep, onStep
 
   return (
     <div className="sidebar">
-      <div className="sidebar-header">
-        <div className="sidebar-brand">
-          Tatva<span>Practice</span>
-        </div>
-        <div className="sidebar-patient">Anita · 38F · Gynaecology</div>
-      </div>
 
       <div className="sidebar-scroll">
         {journey.map(phase => (
@@ -19,6 +13,23 @@ export default function Sidebar({ journey = defaultJourney, selectedStep, onStep
             <div className={`phase-label ${phase.color}`}>{phase.phase}</div>
             {phase.steps.map(step => {
               const num = stepCounter++
+              if (step.link) {
+                return (
+                  <a
+                    key={step.id}
+                    className={`step-cta ${phase.color}`}
+                    href={step.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <div className="step-number">{num}</div>
+                    <div className="cta-content">
+                      <div className="step-title">{step.title}</div>
+                      <div className="cta-label">Navigate to demo →</div>
+                    </div>
+                  </a>
+                )
+              }
               const isActive = selectedStep?.id === step.id
               return (
                 <div

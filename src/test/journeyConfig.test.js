@@ -8,7 +8,7 @@ describe('journeyConfig', () => {
 
   test('each phase has the expected step count', () => {
     const counts = journey.map(p => p.steps.length)
-    expect(counts).toEqual([6, 3, 4, 1])
+    expect(counts).toEqual([5, 1, 8, 1])
   })
 
   test('every phase has phase name, color, and steps array', () => {

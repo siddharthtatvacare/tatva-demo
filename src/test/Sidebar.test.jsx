@@ -22,7 +22,7 @@ describe('Sidebar', () => {
   test('renders all step titles', () => {
     renderSidebar()
     expect(screen.getByText('Appointment Booking')).toBeInTheDocument()
-    expect(screen.getByText('Prescription Generation')).toBeInTheDocument()
+    expect(screen.getByText('Doctor Consultation & Rx Generation')).toBeInTheDocument()
     expect(screen.getByText('Analytics Dashboard')).toBeInTheDocument()
   })
 
@@ -35,9 +35,9 @@ describe('Sidebar', () => {
   test('clicking a step calls onStepSelect with that step', () => {
     const onStepSelect = vi.fn()
     renderSidebar(firstStep, onStepSelect)
-    fireEvent.click(screen.getByText('Mira Symptom Collection'))
+    fireEvent.click(screen.getByText('MIRA Symptom Collection'))
     expect(onStepSelect).toHaveBeenCalledWith(
-      expect.objectContaining({ id: 'opd-3', title: 'Mira Symptom Collection' })
+      expect.objectContaining({ id: 'opd-2', title: 'MIRA Symptom Collection' })
     )
   })
 })

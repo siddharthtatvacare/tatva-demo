@@ -1,0 +1,280 @@
+/* ── Shell wrapping both slides ── */
+.overview-shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Slide navigation ── */
+.slide-nav {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 0 9px;
+  background: rgba(10, 6, 26, 0.6);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.slide-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  padding: 6px 20px;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.slide-btn:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.slide-btn.active {
+  background: rgba(124, 92, 232, 0.28);
+  border-color: rgba(124, 92, 232, 0.6);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(124, 92, 232, 0.3);
+}
+
+/* ── Slide content area ── */
+.slide-content {
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+}
+
+/* ── Overview grid (slide 2) ── */
+.overview {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 15% 0%,   rgba(110, 60, 240, 0.32) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 90%,  rgba(30,  70, 200, 0.26) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%,  rgba(90,  40, 180, 0.14) 0%, transparent 60%),
+    linear-gradient(155deg, #18103e 0%, #1c1458 35%, #111840 65%, #1e1248 100%);
+  padding: 44px 52px 64px;
+}
+
+.overview::-webkit-scrollbar { width: 4px; }
+.overview::-webkit-scrollbar-thumb {
+  background: rgba(150, 100, 255, 0.25);
+  border-radius: 4px;
+}
+
+/* ── Header ── */
+.overview-header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.overview-eyebrow {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #a78bff, #6ab0f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 12px;
+}
+
+.overview-title {
+  font-size: 28px;
+  font-weight: 800;
+  background: linear-gradient(120deg, #ffffff 30%, #c4adff 70%, #90c4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 10px;
+  line-height: 1.2;
+}
+
+.overview-subtitle {
+  font-size: 13.5px;
+  color: rgba(180, 160, 255, 0.55);
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+/* ── Decorative divider under header ── */
+.overview-header::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 2px;
+  margin: 20px auto 0;
+  background: linear-gradient(90deg, transparent, #7c5ce8, #3b7fe8, transparent);
+  border-radius: 2px;
+}
+
+/* ── Flow row ── */
+.overview-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex: 1;
+}
+
+/* ── Phase column ── */
+.phase-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+  min-width: 0;
+
+  /* Glass panel */
+  background: rgba(12, 7, 32, 0.52);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 32px rgba(0, 0, 0, 0.5);
+  padding: 18px 14px 20px;
+  margin: 0 8px;
+  backdrop-filter: blur(6px);
+}
+
+/* Gradient top border accent per phase */
+.phase-column.col-blue   { border-top: 2px solid rgba(106, 176, 245, 0.55); }
+.phase-column.col-yellow { border-top: 2px solid rgba(255, 229, 102, 0.55); }
+.phase-column.col-orange { border-top: 2px solid rgba(245, 168,  67, 0.55); }
+.phase-column.col-green  { border-top: 2px solid rgba( 94, 203, 128, 0.55); }
+.phase-column.col-purple { border-top: 2px solid rgba(180, 155, 255, 0.55); }
+
+/* ── Phase header pill ── */
+.phase-header {
+  text-align: center;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  padding: 5px 18px;
+  border-radius: 20px;
+  margin: 0 auto 18px;
+  align-self: center;
+}
+
+.ph-blue   { background: rgba(26,115,232,0.2); color: #7ec4ff; border: 1px solid rgba(106,176,245,0.38); }
+.ph-yellow { background: rgba(200,180,  0,0.2); color: #ffe566; border: 1px solid rgba(255,229,102,0.38); }
+.ph-orange { background: rgba(230,126,  0,0.2); color: #ffc06a; border: 1px solid rgba(245,168, 67,0.38); }
+.ph-green  { background: rgba( 30,138, 60,0.2); color: #72dea0; border: 1px solid rgba( 94,203,128,0.38); }
+.ph-purple { background: rgba(124, 92,232,0.2); color: #c4b0ff; border: 1px solid rgba(180,155,255,0.38); }
+
+/* ── Steps list ── */
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+/* ── Step card ── */
+.step-card {
+  background: linear-gradient(135deg, rgba(20, 10, 52, 0.9) 0%, rgba(14, 8, 38, 0.85) 100%);
+  border: 1px solid rgba(120, 80, 220, 0.2);
+  border-radius: 10px;
+  padding: 11px 13px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.12s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle left accent stripe */
+.phase-column.col-blue   .step-card { border-left: 2px solid rgba(106, 176, 245, 0.35); }
+.phase-column.col-yellow .step-card { border-left: 2px solid rgba(255, 229, 102, 0.35); }
+.phase-column.col-orange .step-card { border-left: 2px solid rgba(245, 168,  67, 0.35); }
+.phase-column.col-green  .step-card { border-left: 2px solid rgba( 94, 203, 128, 0.35); }
+.phase-column.col-purple .step-card { border-left: 2px solid rgba(180, 155, 255, 0.35); }
+
+.step-card:hover {
+  border-color: rgba(160, 120, 255, 0.38);
+  box-shadow: 0 4px 20px rgba(100, 60, 220, 0.22), inset 0 1px 0 rgba(255,255,255,0.06);
+  transform: translateY(-1px);
+}
+
+.step-card-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(230, 220, 255, 0.9);
+  line-height: 1.4;
+  margin-bottom: 7px;
+}
+
+.step-card:last-child .step-card-title {
+  margin-bottom: 0;
+}
+
+/* ── Agent tags ── */
+.agent-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.agent-tag {
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 4px;
+  line-height: 1.6;
+  letter-spacing: 0.2px;
+}
+
+.at-blue   { background: rgba(26,115,232,0.18); color: #7ec4ff; border: 1px solid rgba(106,176,245,0.2); }
+.at-yellow { background: rgba(200,180,  0,0.18); color: #ffe566; border: 1px solid rgba(255,229,102,0.2); }
+.at-orange { background: rgba(230,126,  0,0.18); color: #ffc06a; border: 1px solid rgba(245,168, 67,0.2); }
+.at-green  { background: rgba( 30,138, 60,0.18); color: #72dea0; border: 1px solid rgba( 94,203,128,0.2); }
+.at-purple { background: rgba(124, 92,232,0.18); color: #c4b0ff; border: 1px solid rgba(180,155,255,0.2); }
+
+/* ── Connector arrow between columns ── */
+.phase-arrow {
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.phase-arrow::before {
+  content: '';
+  display: block;
+  width: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(124,92,232,0.5), rgba(60,120,220,0.5));
+  border-radius: 1px;
+}
+
+.phase-arrow::after {
+  content: '›';
+  font-size: 16px;
+  line-height: 1;
+  background: linear-gradient(135deg, #a78bff, #6ab0f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-top: -4px;
+}

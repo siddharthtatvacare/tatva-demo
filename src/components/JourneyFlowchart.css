@@ -1,0 +1,262 @@
+/* ─────────────────────────────────────────────
+   Flowchart slide — full-screen, no scroll
+   ───────────────────────────────────────────── */
+
+.flowchart {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 15% 0%,  rgba(110, 60, 240, 0.30) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 95%, rgba(30,  70, 200, 0.24) 0%, transparent 52%),
+    radial-gradient(ellipse at 52% 50%, rgba(90,  40, 180, 0.12) 0%, transparent 58%),
+    linear-gradient(155deg, #18103e 0%, #1c1458 35%, #111840 65%, #1e1248 100%);
+  padding: 24px 48px 28px;
+}
+
+/* ── Compact header ── */
+.flowchart-header {
+  flex-shrink: 0;
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+.fc-eyebrow {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #a78bff, #6ab0f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 7px;
+}
+
+.fc-title {
+  font-size: 27.5px;
+  font-weight: 800;
+  background: linear-gradient(120deg, #ffffff 30%, #c4adff 70%, #90c4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 5px;
+  line-height: 1.2;
+}
+
+.fc-subtitle {
+  font-size: 15px;
+  color: rgba(180, 160, 255, 0.5);
+  margin: 0;
+}
+
+/* ── Grid: 5 lanes + 4 connector rows ── */
+.fc-lanes {
+  flex: 1;
+  display: grid;
+  grid-template-rows: 1fr 36px 1fr 36px 1fr 36px 1fr 36px 1fr;
+  min-height: 0;
+}
+
+/* ── Phase lane ── */
+.fc-lane {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 0;
+  padding: 10px 0;
+}
+
+/* ── Phase badge column ── */
+.fc-badge-col {
+  width: 100px;
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.fc-badge {
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  padding: 9px 18px;
+  border-radius: 8px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+
+/* Phase badge colours */
+.fc-badge-blue   { background: rgba(26,115,232,0.18); color: #7ec4ff; border-color: rgba(106,176,245,0.4); }
+.fc-badge-yellow { background: rgba(200,180,  0,0.18); color: #ffe566; border-color: rgba(255,229,102,0.4); }
+.fc-badge-orange { background: rgba(230,126,  0,0.18); color: #ffc06a; border-color: rgba(245,168, 67,0.4); }
+.fc-badge-green  { background: rgba( 30,138, 60,0.18); color: #72dea0; border-color: rgba( 94,203,128,0.4); }
+.fc-badge-purple { background: rgba(124, 92,232,0.18); color: #c4b0ff; border-color: rgba(180,155,255,0.4); }
+
+/* ── Steps row ── */
+.fc-steps {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+}
+
+.fc-step-wrap {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* ── Step box — fixed size, scaled +25% ── */
+.fc-box {
+  width: 220px;
+  height: 105px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  border: 1px solid;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(18, 9, 48, 0.92) 0%, rgba(12, 6, 32, 0.88) 100%);
+  box-shadow: 0 3px 14px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.04);
+  transition: transform 0.14s, box-shadow 0.14s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Coloured top accent line per phase */
+.fc-box::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 10px 10px 0 0;
+}
+
+.fc-box-blue::before   { background: linear-gradient(90deg, #4a90e2, #7ec4ff); }
+.fc-box-yellow::before { background: linear-gradient(90deg, #c8b400, #ffe566); }
+.fc-box-orange::before { background: linear-gradient(90deg, #e67e00, #ffc06a); }
+.fc-box-green::before  { background: linear-gradient(90deg, #1e8a3c, #72dea0); }
+.fc-box-purple::before { background: linear-gradient(90deg, #7c5ce8, #c4b0ff); }
+
+.fc-box-blue   { border-color: rgba(106,176,245,0.22); }
+.fc-box-yellow { border-color: rgba(255,229,102,0.22); }
+.fc-box-orange { border-color: rgba(245,168, 67,0.22); }
+.fc-box-green  { border-color: rgba( 94,203,128,0.22); }
+.fc-box-purple { border-color: rgba(180,155,255,0.22); }
+
+.fc-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(80,40,200,0.28), inset 0 1px 0 rgba(255,255,255,0.07);
+}
+
+.fc-box-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(225, 215, 255, 0.92);
+  line-height: 1.42;
+  margin-bottom: 6px;
+}
+
+/* ── Agent tags ── */
+.fc-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fc-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 3px;
+  line-height: 1.7;
+}
+
+.fc-tag-blue   { background: rgba(26,115,232,0.2); color: #7ec4ff; }
+.fc-tag-yellow { background: rgba(200,180,  0,0.2); color: #ffe566; }
+.fc-tag-orange { background: rgba(230,126,  0,0.2); color: #ffc06a; }
+.fc-tag-green  { background: rgba( 30,138, 60,0.2); color: #72dea0; }
+.fc-tag-purple { background: rgba(124, 92,232,0.2); color: #c4b0ff; }
+
+/* ── Horizontal arrow between steps ── */
+.fc-arrow {
+  width: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  position: relative;
+  height: 105px;
+}
+
+.fc-arrow::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 12px;
+  height: 1px;
+}
+
+.fc-arrow::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 9px solid;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.fc-arrow-blue::before   { background: rgba(106,176,245,0.45); }
+.fc-arrow-blue::after    { border-left-color: rgba(106,176,245,0.6); }
+.fc-arrow-yellow::before { background: rgba(255,229,102,0.45); }
+.fc-arrow-yellow::after  { border-left-color: rgba(255,229,102,0.6); }
+.fc-arrow-orange::before { background: rgba(245,168, 67,0.45); }
+.fc-arrow-orange::after  { border-left-color: rgba(245,168, 67,0.6); }
+.fc-arrow-green::before  { background: rgba( 94,203,128,0.45); }
+.fc-arrow-green::after   { border-left-color: rgba( 94,203,128,0.6); }
+.fc-arrow-purple::before { background: rgba(180,155,255,0.45); }
+.fc-arrow-purple::after  { border-left-color: rgba(180,155,255,0.6); }
+
+/* ── Vertical connector row between phases ── */
+.fc-connector {
+  display: flex;
+  align-items: center;
+}
+
+.fc-connector-inner {
+  width: 100px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: center;
+}
+
+.fc-conn-line {
+  width: 1px;
+  flex: 1;
+  background: linear-gradient(to bottom, rgba(124,92,232,0.4), rgba(60,120,220,0.3));
+}
+
+.fc-conn-arrow {
+  font-size: 15px;
+  line-height: 1;
+  background: linear-gradient(135deg, #a78bff, #6ab0f5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Horizontal rule extending from connector */
+.fc-connector-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255,255,255,0.04), transparent 60%);
+  margin-left: 22px;
+}

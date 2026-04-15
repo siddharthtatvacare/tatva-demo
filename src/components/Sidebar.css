@@ -44,19 +44,21 @@
 
 .phase-label {
   display: inline-block;
-  font-size: 9px;
-  font-weight: 700;
+  font-size: 12px;
+  font-weight: 900;
   text-transform: uppercase;
-  letter-spacing: 0.6px;
-  padding: 3px 8px;
+  letter-spacing: 0.8px;
+  padding: 5px 12px;
   border-radius: 8px;
-  margin: 12px 4px 7px;
+  margin: 16px 4px 9px;
+  border: 1px solid transparent;
 }
 
-.phase-label.blue   { background: rgba(26,115,232,0.15); color: #6ab0f5; }
-.phase-label.orange { background: rgba(230,126,0,0.15);  color: #f5a843; }
-.phase-label.green  { background: rgba(30,138,60,0.15);  color: #5ecb80; }
-.phase-label.purple { background: rgba(124,92,232,0.15); color: #b49bff; }
+.phase-label.blue   { background: rgba(26,115,232,0.25);  color: #7ec4ff; border-color: rgba(126,196,255,0.30); }
+.phase-label.yellow { background: rgba(200,180,0,0.25);   color: #ffe566; border-color: rgba(255,229,102,0.30); }
+.phase-label.orange { background: rgba(230,126,0,0.25);   color: #ffc06a; border-color: rgba(255,192,106,0.30); }
+.phase-label.green  { background: rgba(30,138,60,0.25);   color: #72dea0; border-color: rgba(114,222,160,0.30); }
+.phase-label.purple { background: rgba(124,92,232,0.25);  color: #c4b0ff; border-color: rgba(196,176,255,0.30); }
 
 .step-row {
   display: flex;
@@ -106,4 +108,50 @@
 .step-row.active .step-title {
   color: white;
   font-weight: 600;
+}
+
+/* CTA link step */
+.step-cta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 12px;
+  border-radius: 10px;
+  margin: 6px 0 2px;
+  cursor: pointer;
+  text-decoration: none;
+  border: 1px solid rgba(245,168,67,0.35);
+  background: rgba(230,126,0,0.12);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.step-cta:hover {
+  background: rgba(230,126,0,0.22);
+  border-color: rgba(245,168,67,0.55);
+}
+
+.step-cta .step-number {
+  background: #f5a843;
+  color: #1a1035;
+  font-weight: 800;
+}
+
+.step-cta .cta-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.step-cta .step-title {
+  color: white;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.step-cta .cta-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #f5a843;
+  margin-top: 3px;
 }
