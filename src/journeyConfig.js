@@ -15,7 +15,7 @@ export const journey = [
           { id: 'rx-voice', label: 'Voice',         video: 'rx-voice.mp4' },
           { id: 'rx-click', label: 'Point & Click', video: 'rx-click.mp4' },
           { id: 'rx-snap',  label: 'Snap Rx',       video: 'snap-rx.mp4' },
-          { id: 'rx-sync',  label: 'Smart Sync',    video: 'smart-sync.mp4' },
+          { id: 'rx-sync',  label: 'Smart Sync',    video: 'SmartSync.mp4' },
         ],
       },
       { id: 'opd-6', title: 'Booking Lab Tests',         video: 'lab-tests.mp4' },
@@ -60,7 +60,7 @@ export const journey = [
     phase: 'EMPI',
     color: 'purple',
     steps: [
-      { id: 'empi-1', title: 'Analytics Dashboard', video: 'empi-dashboard.mp4' },
+      { id: 'empi-1', title: 'Analytics Dashboard', video: 'EMPI Hospital with Predictions.mp4' },
     ],
   },
 
